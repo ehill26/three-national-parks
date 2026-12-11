@@ -1,0 +1,85 @@
+:root {
+    color-scheme: light;
+    --ink: #20352d;
+    --paper: #faf7ee;
+    --surface: #fffdf8;
+    --accent: #27513f;
+    --border: #c7cfc2;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+.wrap { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+a { color: #22513b; text-underline-offset: 0.22em; }
+a:hover { color: #8d391d; }
+:focus-visible { outline: 3px solid #a44925; outline-offset: 4px; }
+.skip-link {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 1rem;
+    top: 1rem;
+    padding: 0.5rem 0.75rem;
+    background: white;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner, nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.header-inner { justify-content: space-between; padding-block: 0.75rem; }
+.brand { font: 700 1.15rem Georgia, serif; }
+nav ul { margin: 0; padding: 0; list-style: none; }
+nav a, .action {
+    display: inline-block;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.3rem;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+nav a[aria-current="page"], .action { background: var(--accent); color: white; }
+nav a:hover, .action:hover { background: #e7eddf; color: var(--ink); }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { margin: 0 0 0.85rem; font-size: clamp(2.45rem, 6vw, 5rem); }
+h2 { font-size: clamp(1.65rem, 4vw, 2.35rem); }
+h3 { font-size: 1.45rem; }
+.intro { padding-block: clamp(2.6rem, 8vw, 6rem) 1.25rem; }
+.intro p, .checklist li { max-width: 64ch; }
+.intro p { font-size: 1.1rem; }
+main > section { margin-block: 2.35rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); }
+caption { text-align: left; margin-bottom: 0.45rem; }
+th, td {
+    padding: 0.55rem clamp(0.5rem, 1.8vw, 1rem);
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+thead th { background: #e5ecdf; }
+.park-grid, .planning-grid { display: grid; gap: 1rem; }
+article, .checklist { border: 1px solid var(--border); background: var(--surface); border-radius: 0.65rem; }
+figure { margin: 0; }
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.6rem 0.6rem 0 0;
+}
+#wind-cave img { object-position: center 33%; }
+figcaption { padding: 0.55rem 1rem 0; font-size: 0.88rem; }
+.park-copy, .planning-card, .checklist { padding: 1.05rem; }
+.park-copy h3, .planning-card h3, .checklist h2 { margin-top: 0; }
+footer { margin-top: 3rem; padding-block: 1.25rem; border-top: 1px solid var(--border); background: var(--surface); }
+@media (min-width: 40rem) {
+    .park-grid, .planning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+    .park-grid, .planning-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    nav a, .action { transition: none; }
+}
